@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbería Christopher - Gestión de Citas</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="../assets/css/common.css">
+</head>
+
+<body>
+    <!-- Navbar mejorada -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand">
+                <i class="bi bi-scissors me-2"></i>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <!-- El menú se generará dinámicamente aquí -->
+                    <li class="nav-item ms-lg-2 mt-3 mt-lg-0">
+                        <button class="btn btn-login w-100" id="closeSession">
+                            <i class="bi bi-box-arrow-right me-2"></i>Cerrar Sesión
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>    
+
+    <!-- Contenido principal -->
+    <main class="container-fluid my-2">
+        <div class="row">
+            <div class="col-lg-7">
+                <div class="main-content">
+                    <h2 class="welcome-title">Citas Programadas</h2>
+                    <div class="table-responsive">
+                        <table id="appointmentsTable" class="table table-striped table-hover">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Servicio</th>
+                                    <th>Cliente</th>
+                                    <th>Empleado</th>
+                                    <th>Fecha</th>
+                                    <th>Hora Inicio</th>
+                                    <th>Hora Fin</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Los datos se cargarán dinámicamente con JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="main-content">
+                    <h2 class="welcome-title">Mantenimiento de Citas</h1>
+                    <form id="appointmentForm" class="row g-3">
+                        <input type="hidden" id="appointmentId" name="appointmentId">
+                        
+                        <div class="col-lg-6">
+                            <label for="clientId" class="form-label">Cliente</label>
+                            <select class="form-select" id="clientId" name="clientId" required>
+                                <option value="" selected disabled>Seleccione cliente</option>
+                                <option value="1">Juan Pérez</option>
+                                <option value="2">María García</option>
+                                <option value="3">Carlos López</option>
+                                <option value="4">Ana Rodríguez</option>
+                                <option value="5">Pedro Martínez</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <label for="date" class="form-label">Fecha</label>
+                            <input type="date" class="form-control" id="date" name="date" required>
+                        </div>
+                        
+                        <div class="col-lg-12">
+                            <label for="employeeId" class="form-label">Empleado</label>
+                            <select class="form-select" id="employeeId" name="employeeId" required>
+                                <option value="" selected disabled>Seleccione empleado</option>
+                                <option value="1">Roberto Silva</option>
+                                <option value="2">Laura Mendoza</option>
+                                <option value="3">Miguel Torres</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-lg-12">
+                            <label for="startTime" class="form-label">Hora de Inicio</label>
+                            <input type="time" class="form-control" id="startTime" name="startTime" required>
+                        </div>
+
+                        <div class="col-lg-12">
+                            <label for="serviceName" class="form-label">Servicio</label>
+                            <select class="form-select" id="serviceName" name="serviceName" required>
+                                <option value="" selected disabled>Seleccione un servicio</option>
+                                <option value="Corte de Cabello">Corte de Cabello</option>
+                                <option value="Arreglo de Barba">Arreglo de Barba</option>
+                                <option value="Corte y Barba">Corte y Barba</option>
+                                <option value="Afeitado Clásico">Afeitado Clásico</option>
+                                <option value="Tratamiento Facial">Tratamiento Facial</option>
+                                <option value="Paquete Completo">Paquete Completo</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <label for="durationMin" class="form-label">Duración (minutos)</label>
+                            <select class="form-select" id="durationMin" name="durationMin" required disabled>
+                                <option value="15" selected>15 minutos</option>
+                                <option value="30">30 minutos</option>
+                                <option value="45">45 minutos</option>
+                                <option value="60">60 minutos</option>
+                                <option value="90">90 minutos</option>
+                                <option value="120">120 minutos</option>
+                            </select>
+                        </div>   
+                        
+                        <div class="col-lg-6">
+                            <label for="status" class="form-label">Estado</label>
+                            <select class="form-select" id="status" name="status" required>
+                                <option value="Programada" selected>Programada</option>
+                                <option value="Confirmada">Confirmada</option>
+                                <option value="En Progreso">En Progreso</option>
+                                <option value="Completada">Completada</option>
+                                <option value="Cancelada">Cancelada</option>
+                                <option value="No Presentado">No Presentado</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-12">
+                            <label for="notes" class="form-label">Notas</label>
+                            <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="Notas adicionales..."></textarea>
+                        </div>
+                        
+                        <div class="col-12">
+                            <div class="form-check form-switch mt-2">
+                                <input class="form-check-input" type="checkbox" id="isActive" name="isActive" checked>
+                                <label class="form-check-label" for="isActive">Cita Activa</label>
+                            </div>
+                        </div>
+                        
+                        <div class="col-12 mt-4">
+                            <button type="submit" class="btn btn-success me-2 mt-2" id="submitBtn">Guardar Cita</button>
+                            <button type="button" class="btn btn-secondary mt-2" id="resetBtn">Limpiar Formulario</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-5" id="contacto">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <h4>BARBERÍA CHRISTOPHER</h4>
+                    <p>La tradición de la buena barbería con un toque moderno.</p>
+                </div>
+                <div class="col-lg-6 mb-4">
+                    <h5>Contacto</h5>
+                    <p><i class="bi bi-geo-alt-fill me-2"></i> Av. Principal #123, Ciudad</p>
+                    <p><i class="bi bi-telephone-fill me-2"></i> (123) 456-7890</p>
+                    <p><i class="bi bi-envelope-fill me-2"></i> info@barberiachristopher.com</p>
+                </div>
+            </div>
+            <hr class="mt-5 mb-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="text-center">
+                <p class="mb-0">&copy; Barbería Christopher. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="module" src="../services/appointments.js"></script>
+</body>
+</html>
